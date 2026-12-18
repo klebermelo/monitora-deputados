@@ -63,11 +63,11 @@ canvas { max-height: 360px; }
     <header>
       <a class="nav-back" href="./index.html">&larr; Voltar ao Portal Executivo</a>
       <h1>4. Atividade Legislativa e Votações</h1>
-      <p>Período: Jan/2025 a Mar/2025</p>
+      <p>Período: Jan/2025 a Mar/2025 (Total nas Tabelas)</p>
     </header>
     
     <div class="card"><h2>Evolução Mensal de Proposições e Votações</h2><canvas id="chart4"></canvas></div>
-    <div class="card"><h2>Resumo Mensal Legislativo</h2><table><thead><tr><th>Mês</th><th class="num">Proposições</th><th class="num">Votações</th><th class="num">Taxa de Aprovação</th></tr></thead><tbody><tr><td>Jan/2025</td><td class='num'>420</td><td class='num'>48</td><td class='num'>75,0%</td></tr><tr><td>Fev/2025</td><td class='num'>680</td><td class='num'>124</td><td class='num'>79,8%</td></tr><tr><td>Mar/2025</td><td class='num'>742</td><td class='num'>140</td><td class='num'>78,6%</td></tr></tbody></table></div>
+    <div class="card"><h2>Resumo Mensal Legislativo</h2><table><thead><tr><th>Mês</th><th class="num">Proposições</th><th class="num">Votações</th><th class="num">Taxa de Aprovação</th></tr></thead><tbody><tr><td>Fev/2022</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Fev/2023</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Mar/2023</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Fev/2024</td><td class='num'>5</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Mar/2024</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Jan/2025</td><td class='num'>4</td><td class='num'>0</td><td class='num'>0,0%</td></tr><tr><td>Fev/2025</td><td class='num'>695</td><td class='num'>117</td><td class='num'>94,9%</td></tr><tr><td>Mar/2025</td><td class='num'>564</td><td class='num'>342</td><td class='num'>98,2%</td></tr></tbody></table></div>
     
     <footer>
       Monitora Deputados &bull; Lakehouse Medalhão (Databricks Serverless + Unity Catalog + Delta Lake) &bull; Padrão PT-BR
@@ -77,10 +77,10 @@ canvas { max-height: 360px; }
     new Chart(document.getElementById('chart4'), {
       type: 'line',
       data: {
-        labels: ["Jan/2025", "Fev/2025", "Mar/2025"],
+        labels: ["Fev/2022", "Fev/2023", "Mar/2023", "Fev/2024", "Mar/2024", "Jan/2025", "Fev/2025", "Mar/2025"],
         datasets: [
-          { label: 'Proposições', data: [420, 680, 742], borderColor: '#38bdf8', tension: 0.3 },
-          { label: 'Votações', data: [48, 124, 140], borderColor: '#f59e0b', tension: 0.3 }
+          { label: 'Proposições', data: [1, 2, 2, 5, 2, 4, 695, 564], borderColor: '#38bdf8', tension: 0.3 },
+          { label: 'Votações', data: [0, 0, 0, 0, 0, 0, 117, 342], borderColor: '#f59e0b', tension: 0.3 }
         ]
       },
       options: { responsive: true }

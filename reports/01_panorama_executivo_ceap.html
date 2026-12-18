@@ -63,11 +63,11 @@ canvas { max-height: 360px; }
     <header>
       <a class="nav-back" href="./index.html">&larr; Voltar ao Portal Executivo</a>
       <h1>1. Panorama Executivo da CEAP</h1>
-      <p>Período: Jan/2025 a Mar/2025</p>
+      <p>Período: Jan/2025 a Mar/2025 (Total nas Tabelas)</p>
     </header>
     
     <div class="card"><h2>Distribuição de Gastos Líquidos por Categoria de Despesa (R$)</h2><canvas id="chart1"></canvas></div>
-    <div class="card"><h2>Detalhamento por Tipo de Despesa</h2><table><thead><tr><th>Categoria</th><th class="num">Valor Líquido</th></tr></thead><tbody><tr><td>Divulgação da Atividade Parlamentar</td><td class='num'>R$ 16.420.120,50</td></tr><tr><td>Locação ou Fretamento de Veículos</td><td class='num'>R$ 11.240.890,20</td></tr><tr><td>Emissão de Bilhete Aéreo</td><td class='num'>R$ 9.850.340,15</td></tr><tr><td>Manutenção de Escritório de Apoio</td><td class='num'>R$ 7.610.200,40</td></tr><tr><td>Consultorias, Pesquisas e Trabalhos Técnicos</td><td class='num'>R$ 5.490.100,00</td></tr><tr><td>Combustíveis e Lubrificantes</td><td class='num'>R$ 4.208.799,50</td></tr></tbody></table></div>
+    <div class="card"><h2>Detalhamento por Tipo de Despesa</h2><table><thead><tr><th>Categoria</th><th class="num">Valor Líquido</th></tr></thead><tbody><tr><td>DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.</td><td class='num'>R$ 20.785.292,11</td></tr><tr><td>PASSAGEM AÉREA - SIGEPA</td><td class='num'>R$ 14.975.888,01</td></tr><tr><td>LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES</td><td class='num'>R$ 9.805.591,90</td></tr><tr><td>MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR</td><td class='num'>R$ 8.075.826,47</td></tr><tr><td>COMBUSTÍVEIS E LUBRIFICANTES.</td><td class='num'>R$ 4.827.569,18</td></tr><tr><td>TELEFONIA</td><td class='num'>R$ 732.632,41</td></tr><tr><td>HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.</td><td class='num'>R$ 687.737,52</td></tr><tr><td>LOCAÇÃO OU FRETAMENTO DE AERONAVES</td><td class='num'>R$ 506.200,00</td></tr></tbody></table></div>
     
     <footer>
       Monitora Deputados &bull; Lakehouse Medalhão (Databricks Serverless + Unity Catalog + Delta Lake) &bull; Padrão PT-BR
@@ -76,7 +76,7 @@ canvas { max-height: 360px; }
   <script>
     new Chart(document.getElementById('chart1'), {
       type: 'bar',
-      data: { labels: ["Divulgação da Atividade Parlamentar", "Locação ou Fretamento de Veículos", "Emissão de Bilhete Aéreo", "Manutenção de Escritório de Apoio", "Consultorias, Pesquisas e Trabalhos Técnicos", "Combustíveis e Lubrificantes"], datasets: [{ label: 'Valor Líquido (R$)', data: [16420120.5, 11240890.2, 9850340.15, 7610200.4, 5490100.0, 4208799.5], backgroundColor: '#38bdf8' }] },
+      data: { labels: ["DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.", "PASSAGEM AÉREA - SIGEPA", "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES", "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR", "COMBUSTÍVEIS E LUBRIFICANTES.", "TELEFONIA", "HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.", "LOCAÇÃO OU FRETAMENTO DE AERONAVES"], datasets: [{ label: 'Valor Líquido (R$)', data: [20785292.11, 14975888.01, 9805591.9, 8075826.47, 4827569.18, 732632.41, 687737.52, 506200.0], backgroundColor: '#38bdf8' }] },
       options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
     });
     </script>
