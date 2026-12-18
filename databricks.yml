@@ -1,0 +1,134 @@
+bundle:
+  name: monitora-deputados
+
+variables:
+  catalogo:
+    description: "Catálogo Unity Catalog alvo (ex.: monitora_deputados ou workspace)"
+    default: "monitora_deputados"
+  ano:
+    description: "Ano-base de extração da API da Câmara dos Deputados"
+    default: "2025"
+  mes_inicio:
+    description: "Mês inicial da janela de extração (01..12)"
+    default: "01"
+  mes_fim:
+    description: "Mês final da janela de extração (01..12)"
+    default: "03"
+
+resources:
+  jobs:
+    pipeline_monitora_deputados:
+      name: "[${bundle.target}] Monitora Deputados — Lakehouse Medalhão"
+      description: "Pipeline Serverless Landing -> Bronze (Auto Loader) -> Silver (DQ + MERGE) -> Gold (SQL + Reconciliação)"
+      max_concurrent_runs: 1
+      performance_target: STANDARD
+
+      tags:
+        projeto: monitora-deputados
+        camada: medalhao
+        ambiente: ${bundle.target}
+
+      # Parâmetros de nível de Job (extrair='nao' por padrão para evitar repetir extração em CI/CD;
+      # o Auto Loader retoma automaticamente a partir do checkpoint salvo!)
+      parameters:
+        - name: catalogo
+          default: "${var.catalogo}"
+        - name: ano
+          default: "${var.ano}"
+        - name: mes_inicio
+          default: "${var.mes_inicio}"
+        - name: mes_fim
+          default: "${var.mes_fim}"
+        - name: extrair
+          default: "nao"
+
+      tasks:
+        # 0. Setup idempotente do Unity Catalog, Volumes e tabela de logs
+        - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ./notebooks/00_setup_e_teste_api.py
+
+        # 1. Dimensão Deputados (Bronze -> Silver)
+        - task_key: bronze_deputados
+          depends_on:
+            - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingestao.py
+            base_parameters:
+              entidade: deputados
+
+        - task_key: silver_deputados
+          depends_on:
+            - task_key: bronze_deputados
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_camara.py
+            base_parameters:
+              entidade: deputados
+
+        # 2. Fato Despesas CEAP (depende de silver_deputados para obter lista de IDs)
+        - task_key: bronze_despesas
+          depends_on:
+            - task_key: silver_deputados
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingestao.py
+            base_parameters:
+              entidade: despesas
+
+        - task_key: silver_despesas
+          depends_on:
+            - task_key: bronze_despesas
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_camara.py
+            base_parameters:
+              entidade: despesas
+
+        # 3. Fato Proposições (executa em paralelo)
+        - task_key: bronze_proposicoes
+          depends_on:
+            - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingestao.py
+            base_parameters:
+              entidade: proposicoes
+
+        - task_key: silver_proposicoes
+          depends_on:
+            - task_key: bronze_proposicoes
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_camara.py
+            base_parameters:
+              entidade: proposicoes
+
+        # 4. Fato Votações (executa em paralelo)
+        - task_key: bronze_votacoes
+          depends_on:
+            - task_key: setup_unity_catalog
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingestao.py
+            base_parameters:
+              entidade: votacoes
+
+        - task_key: silver_votacoes
+          depends_on:
+            - task_key: bronze_votacoes
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_camara.py
+            base_parameters:
+              entidade: votacoes
+
+        # 5. Camada Gold (SQL Puro + Reconciliação Bloqueante)
+        - task_key: gold_analitico
+          depends_on:
+            - task_key: silver_deputados
+            - task_key: silver_despesas
+            - task_key: silver_proposicoes
+            - task_key: silver_votacoes
+          notebook_task:
+            notebook_path: ./notebooks/03_gold_analitico.py
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
