@@ -44,6 +44,17 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .badge-warn { background: rgba(245,158,11,0.18); color: var(--amber); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
 footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
 canvas { max-height: 360px; }
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.filter-bar label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.filter-bar select, .filter-bar input {
+  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 0.9rem;
+}
+.btn-reset {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+  background: transparent; color: var(--accent); cursor: pointer; font-weight: 600;
+}
+.btn-reset:hover { background: rgba(56,189,248,0.12); }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 </head>

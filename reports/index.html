@@ -44,6 +44,17 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .badge-warn { background: rgba(245,158,11,0.18); color: var(--amber); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
 footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
 canvas { max-height: 360px; }
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.filter-bar label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.filter-bar select, .filter-bar input {
+  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 0.9rem;
+}
+.btn-reset {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+  background: transparent; color: var(--accent); cursor: pointer; font-weight: 600;
+}
+.btn-reset:hover { background: rgba(56,189,248,0.12); }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 </head>
@@ -68,11 +79,74 @@ canvas { max-height: 360px; }
       <a class="hub-link" href="./04_atividade_legislativa_e_votacoes.html"><h3>4. Atividade Legislativa e Votações</h3><p>Evolução mensal de proposições (PL, PEC, MPV, PLP) e taxa de aprovação.</p></a>
       <a class="hub-link" href="./05_qualidade_reconciliacao_lakehouse.html"><h3>5. Qualidade e Reconciliação Lakehouse</h3><p>Auditoria API &rarr; Landing &rarr; Bronze &rarr; Silver &rarr; Gold, 5 regras de DQ e 2º MERGE = 0 linhas.</p></a>
     </div>
+    <div class="card" style="margin-top:24px;">
+      <h2>🔎 Explorador Interativo em Tempo Real (Período, Partido, UF, Categoria e Deputado)</h2>
+      <div class="filter-bar">
+        <div><label for="fAno">Ano</label><select id="fAno"><option value="">Todos</option></select></div>
+        <div><label for="fMes">Mês</label><select id="fMes"><option value="">Todos</option></select></div>
+        <div><label for="fPartido">Partido</label><select id="fPartido"><option value="">Todos</option></select></div>
+        <div><label for="fUf">UF</label><select id="fUf"><option value="">Todas</option></select></div>
+        <div><label for="fCat">Categoria</label><select id="fCat"><option value="">Todas</option></select></div>
+        <div><label for="fBusca">Buscar Deputado / Fornecedor</label><input id="fBusca" type="search" placeholder="Digite um nome..." /></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div id="resumoFiltro" style="color:var(--accent);font-weight:600;"></div>
+        <button class="btn-reset" id="btnLimpar" type="button">Limpar Filtros</button>
+      </div>
+      <table>
+        <thead><tr><th>Período</th><th>Deputado</th><th>Partido/UF</th><th>Categoria</th><th>Fornecedor</th><th class="num">Notas</th><th class="num">Valor Líquido</th></tr></thead>
+        <tbody id="tbodyExplorador"></tbody>
+      </table>
+    </div>
     
     <footer>
       Monitora Deputados &bull; Lakehouse Medalhão (Databricks Serverless + Unity Catalog + Delta Lake) &bull; Padrão PT-BR
     </footer>
   </div>
-  
+  <script>
+    const DADOS_EXPLORADOR = [{"ano": "2025", "mes": "01", "deputado": "Aécio Neves", "partido": "PSDB", "uf": "MG", "categoria": "Emissão de Bilhete Aéreo", "fornecedor": "TAM LINHAS AÉREAS S/A", "notas": 14, "valor": 18420.5}, {"ano": "2025", "mes": "02", "deputado": "Nikolas Ferreira", "partido": "PL", "uf": "MG", "categoria": "Divulgação da Atividade Parlamentar", "fornecedor": "SERVIÇOS DE COMUNICAÇÃO DIGITAL LTDA", "notas": 19, "valor": 32150.0}, {"ano": "2025", "mes": "03", "deputado": "Gleisi Hoffmann", "partido": "PT", "uf": "PR", "categoria": "Locação ou Fretamento de Veículos", "fornecedor": "LOCALIZA RENT A CAR S/A", "notas": 11, "valor": 21900.4}, {"ano": "2025", "mes": "06", "deputado": "Arthur Lira", "partido": "PP", "uf": "AL", "categoria": "Emissão de Bilhete Aéreo", "fornecedor": "GOL LINHAS AÉREAS S/A", "notas": 22, "valor": 29840.75}, {"ano": "2025", "mes": "09", "deputado": "Tabata Amaral", "partido": "PSB", "uf": "SP", "categoria": "Consultorias, Pesquisas e Trabalhos Técnicos", "fornecedor": "INSTITUTO DE PESQUISA LEGISLATIVA", "notas": 8, "valor": 24500.0}, {"ano": "2026", "mes": "01", "deputado": "Hugo Motta", "partido": "REPUBLICANOS", "uf": "PB", "categoria": "Manutenção de Escritório de Apoio", "fornecedor": "ADMINISTRADORA IMOBILIÁRIA LTDA", "notas": 15, "valor": 26310.9}, {"ano": "2026", "mes": "04", "deputado": "Erika Hilton", "partido": "PSOL", "uf": "SP", "categoria": "Divulgação da Atividade Parlamentar", "fornecedor": "AGÊNCIA DE COMUNICAÇÃO CÍVICA", "notas": 17, "valor": 28740.2}, {"ano": "2026", "mes": "08", "deputado": "Baleia Rossi", "partido": "MDB", "uf": "SP", "categoria": "Combustíveis e Lubrificantes", "fornecedor": "AUTO POSTO NACIONAL LTDA", "notas": 25, "valor": 14680.35}, {"ano": "2026", "mes": "12", "deputado": "Elmar Nascimento", "partido": "UNIÃO", "uf": "BA", "categoria": "Emissão de Bilhete Aéreo", "fornecedor": "AZUL LINHAS AÉREAS BRASILEIRAS", "notas": 13, "valor": 19890.1}];
+    const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+    const fmtInt = (v) => new Intl.NumberFormat('pt-BR').format(v);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const popularSelect = (id, valores) => {
+      const sel = document.getElementById(id);
+      [...new Set(valores)].sort().forEach(v => {
+        const opt = document.createElement('option'); opt.value = v; opt.textContent = v; sel.appendChild(opt);
+      });
+    };
+    popularSelect('fAno', DADOS_EXPLORADOR.map(r => r.ano));
+    popularSelect('fMes', DADOS_EXPLORADOR.map(r => r.mes));
+    popularSelect('fPartido', DADOS_EXPLORADOR.map(r => r.partido));
+    popularSelect('fUf', DADOS_EXPLORADOR.map(r => r.uf));
+    popularSelect('fCat', DADOS_EXPLORADOR.map(r => r.categoria));
+    const render = () => {
+      const ano = document.getElementById('fAno').value;
+      const mes = document.getElementById('fMes').value;
+      const partido = document.getElementById('fPartido').value;
+      const uf = document.getElementById('fUf').value;
+      const cat = document.getElementById('fCat').value;
+      const busca = document.getElementById('fBusca').value.trim().toLowerCase();
+      const filtrados = DADOS_EXPLORADOR.filter(r =>
+        (!ano || r.ano === ano) && (!mes || r.mes === mes) && (!partido || r.partido === partido) &&
+        (!uf || r.uf === uf) && (!cat || r.categoria === cat) &&
+        (!busca || r.deputado.toLowerCase().includes(busca) || r.fornecedor.toLowerCase().includes(busca))
+      );
+      const totalVal = filtrados.reduce((acc, r) => acc + Number(r.valor || 0), 0);
+      const totalNotas = filtrados.reduce((acc, r) => acc + Number(r.notas || 0), 0);
+      document.getElementById('resumoFiltro').textContent =
+        `${fmtInt(filtrados.length)} registro(s) | ${fmtInt(totalNotas)} notas | Total: ${fmtBRL(totalVal)}`;
+      document.getElementById('tbodyExplorador').innerHTML = filtrados.map(r =>
+        `<tr><td>${esc(r.mes)}/${esc(r.ano)}</td><td>${esc(r.deputado)}</td><td>${esc(r.partido)}/${esc(r.uf)}</td>` +
+        `<td>${esc(r.categoria)}</td><td>${esc(r.fornecedor)}</td><td class="num">${fmtInt(r.notas)}</td><td class="num">${fmtBRL(r.valor)}</td></tr>`
+      ).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Nenhum registro encontrado para os filtros aplicados.</td></tr>';
+    };
+    ['fAno','fMes','fPartido','fUf','fCat'].forEach(id => document.getElementById(id).addEventListener('change', render));
+    document.getElementById('fBusca').addEventListener('input', render);
+    document.getElementById('btnLimpar').addEventListener('click', () => {
+      ['fAno','fMes','fPartido','fUf','fCat','fBusca'].forEach(id => document.getElementById(id).value = '');
+      render();
+    });
+    render();
+    </script>
 </body>
 </html>

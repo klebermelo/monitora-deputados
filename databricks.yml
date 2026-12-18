@@ -23,6 +23,13 @@ resources:
       max_concurrent_runs: 1
       performance_target: STANDARD
 
+      # Agendamento oficial: de hora em hora durante o horário comercial (seg-sex, 08h às 18h BRT)
+      # Em target dev (mode: development) o Databricks mantém pausado; em prod roda automaticamente.
+      schedule:
+        quartz_cron_expression: "0 0 8-18 ? * MON-FRI"
+        timezone_id: "America/Sao_Paulo"
+        pause_status: "UNPAUSED"
+
       tags:
         projeto: monitora-deputados
         camada: medalhao
