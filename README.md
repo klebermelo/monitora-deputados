@@ -161,9 +161,19 @@ monitora-deputados/
 
 ## 🚀 Passo a Passo: Como Clonar e Executar do Zero
 
-### 1. Pré-requisitos
-- Conta no **Databricks Free Edition** (Serverless);
-- **Git**, **Python 3.10+** e **Databricks CLI (`>= v1.0.0`)** instalados localmente.
+### 1. Pré-requisitos (Links Oficiais e Instalação)
+
+| Ferramenta | Link Oficial | Como Instalar (Linux / macOS / Windows) |
+| :--- | :--- | :--- |
+| **Databricks Free Edition** | [Criar conta gratuita (Serverless)](https://www.databricks.com/learn/free-edition) | Cadastro gratuito na nuvem — não exige cartão de crédito e já inclui computação Serverless e Unity Catalog. |
+| **Git** | [git-scm.com/downloads](https://git-scm.com/downloads) | **Linux (Ubuntu/Debian):** `sudo apt install git`<br>**macOS:** `brew install git`<br>**Windows:** `winget install Git.Git` |
+| **Python 3.10+** | [python.org/downloads](https://www.python.org/downloads/) | **Linux (Ubuntu/Debian):** `sudo apt install python3 python3-pip`<br>**macOS:** `brew install python@3.12`<br>**Windows:** `winget install Python.Python.3.12` |
+| **Databricks CLI (`>= v1.0.0`)** | [Docs Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install) | **Linux/macOS:** `curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh \| sh`<br>**Windows:** `winget install Databricks.DatabricksCLI` |
+
+Valide se tudo está instalado corretamente no seu terminal:
+```bash
+git --version && python3 --version && databricks --version
+```
 
 ### 2. Clonar o Repositório e Validar Localmente
 ```bash
