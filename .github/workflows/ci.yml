@@ -1,0 +1,67 @@
+name: CI — Qualidade, Testes e Segurança
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade-e-seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas de qualidade e testes
+        run: python -m pip install --upgrade pip ruff pytest pyyaml
+
+      - name: Lint e formatação com Ruff
+        run: |
+          ruff check src/ tests/ scripts/
+          ruff format --check src/ tests/ scripts/
+
+      - name: Executar testes unitários (pytest)
+        run: pytest -v
+
+      - name: Validar sintaxe dos arquivos YAML (Bundle e Workflows)
+        run: |
+          python -c "
+          import yaml, glob
+          for path in ['databricks.yml'] + glob.glob('.github/workflows/*.yml'):
+              with open(path, encoding='utf-8') as f:
+                  yaml.safe_load(f)
+              print(f'YAML OK: {path}')
+          "
+
+      - name: Auditoria básica de segredos e higiene (local/)
+        run: |
+          python -c "
+          import pathlib, re, sys
+          padroes = [r'dapi[a-f0-9]{16,}', r'ghp_[A-Za-z0-9]{20,}', r'github_pat_[A-Za-z0-9_]{20,}']
+          erros = []
+          for p in pathlib.Path('.').rglob('*'):
+              if '.git' in p.parts or 'local' in p.parts or not p.is_file():
+                  continue
+              texto = p.read_text(encoding='utf-8', errors='ignore')
+              for pat in padroes:
+                  if re.search(pat, texto):
+                      erros.append(f'Possível segredo em {p}: {pat}')
+          if pathlib.Path('local').exists():
+              erros.append('Pasta local/ não deveria estar versionada no repositório!')
+          if erros:
+              print('\n'.join(erros))
+              sys.exit(1)
+          print('Auditoria de segurança OK!')
+          "
