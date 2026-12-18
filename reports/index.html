@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏛️ Monitora Deputados — Portal Executivo — Monitora Deputados</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+  --green: #22c55e; --amber: #f59e0b; --purple: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+header p { margin: 0; color: var(--muted); }
+.nav-back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-back:hover { text-decoration: underline; }
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.kpi .label { font-size: 0.85rem; color: var(--muted); }
+.kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.card h2 { margin-top: 0; font-size: 1.15rem; }
+.cards-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.hub-link {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.hub-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hub-link h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.1rem; }
+.hub-link p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge-ok { background: rgba(34,197,94,0.18); color: var(--green); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-warn { background: rgba(245,158,11,0.18); color: var(--amber); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+canvas { max-height: 360px; }
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      
+      <h1>🏛️ Monitora Deputados — Portal Executivo</h1>
+      <p>Inteligência de Dados Abertos da Câmara dos Deputados | Período: Jan/2025 a Mar/2025 | Atualizado em 18/12/2026</p>
+    </header>
+    
+    <div class="grid-kpi">
+      <div class="kpi"><div class="label">Deputados Monitorados</div><div class="value">513</div></div>
+      <div class="kpi"><div class="label">Gasto Líquido CEAP (Jan/2025 a Mar/2025)</div><div class="value">R$ 54.820.450,75</div></div>
+      <div class="kpi"><div class="label">Notas Fiscais CEAP</div><div class="value">42.850</div></div>
+      <div class="kpi"><div class="label">Proposições / Votações</div><div class="value">1.842 / 312</div></div>
+    </div>
+    <div class="cards-hub">
+      <a class="hub-link" href="./01_panorama_executivo_ceap.html"><h3>1. Panorama Executivo da CEAP</h3><p>Gasto total líquido, deputados ativos e distribuição por categoria de despesa.</p></a>
+      <a class="hub-link" href="./02_gastos_por_partido_e_uf.html"><h3>2. Gastos por Partido e UF</h3><p>Comparativo entre bancadas partidárias, volume total e gasto médio por deputado.</p></a>
+      <a class="hub-link" href="./03_concentracao_fornecedores_e_ranking.html"><h3>3. Concentração de Fornecedores</h3><p>Principais CNPJs/fornecedores e volume de notas fiscais reembolsadas.</p></a>
+      <a class="hub-link" href="./04_atividade_legislativa_e_votacoes.html"><h3>4. Atividade Legislativa e Votações</h3><p>Evolução mensal de proposições (PL, PEC, MPV, PLP) e taxa de aprovação.</p></a>
+      <a class="hub-link" href="./05_qualidade_reconciliacao_lakehouse.html"><h3>5. Qualidade e Reconciliação Lakehouse</h3><p>Auditoria API &rarr; Landing &rarr; Bronze &rarr; Silver &rarr; Gold, 5 regras de DQ e 2º MERGE = 0 linhas.</p></a>
+    </div>
+    
+    <footer>
+      Monitora Deputados &bull; Lakehouse Medalhão (Databricks Serverless + Unity Catalog + Delta Lake) &bull; Padrão PT-BR
+    </footer>
+  </div>
+  
+</body>
+</html>

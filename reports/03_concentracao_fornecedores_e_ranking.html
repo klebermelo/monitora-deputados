@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Concentração de Fornecedores CEAP — Monitora Deputados</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+  --green: #22c55e; --amber: #f59e0b; --purple: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+header p { margin: 0; color: var(--muted); }
+.nav-back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-back:hover { text-decoration: underline; }
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.kpi .label { font-size: 0.85rem; color: var(--muted); }
+.kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.card h2 { margin-top: 0; font-size: 1.15rem; }
+.cards-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.hub-link {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.hub-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hub-link h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.1rem; }
+.hub-link p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge-ok { background: rgba(34,197,94,0.18); color: var(--green); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-warn { background: rgba(245,158,11,0.18); color: var(--amber); padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+canvas { max-height: 360px; }
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="nav-back" href="./index.html">&larr; Voltar ao Portal Executivo</a>
+      <h1>3. Concentração de Fornecedores CEAP</h1>
+      <p>Período: Jan/2025 a Mar/2025</p>
+    </header>
+    
+    <div class="card"><h2>Top Fornecedores da Cota Parlamentar (R$)</h2><canvas id="chart3"></canvas></div>
+    <div class="card"><h2>Ranking de Fornecedores (CNPJ)</h2><table><thead><tr><th>CNPJ</th><th>Fornecedor</th><th class="num">Notas</th><th class="num">Valor Líquido</th></tr></thead><tbody><tr><td>02.012.862/0001-60</td><td>TAM LINHAS AÉREAS S/A</td><td class='num'>4.120</td><td class='num'>R$ 4.820.340,10</td></tr><tr><td>07.575.651/0001-59</td><td>GOL LINHAS AÉREAS S/A</td><td class='num'>3.650</td><td class='num'>R$ 3.910.250,45</td></tr><tr><td>09.296.295/0001-60</td><td>AZUL LINHAS AÉREAS BRASILEIRAS</td><td class='num'>2.410</td><td class='num'>R$ 2.740.180,90</td></tr><tr><td>16.670.085/0001-55</td><td>LOCALIZA RENT A CAR S/A</td><td class='num'>890</td><td class='num'>R$ 1.950.400,00</td></tr><tr><td>00.000.000/0001-91</td><td>SERVIÇOS DE COMUNICAÇÃO DIGITAL LTDA</td><td class='num'>410</td><td class='num'>R$ 1.620.800,30</td></tr></tbody></table></div>
+    
+    <footer>
+      Monitora Deputados &bull; Lakehouse Medalhão (Databricks Serverless + Unity Catalog + Delta Lake) &bull; Padrão PT-BR
+    </footer>
+  </div>
+  <script>
+    new Chart(document.getElementById('chart3'), {
+      type: 'bar',
+      data: { labels: ["TAM LINHAS AÉREAS S/A", "GOL LINHAS AÉREAS S/A", "AZUL LINHAS AÉREAS BRASILEIRAS", "LOCALIZA RENT A CAR S/A", "SERVIÇOS DE COMUNICAÇÃO DIGITAL LTDA"], datasets: [{ label: 'Valor Recebido (R$)', data: [4820340.1, 3910250.45, 2740180.9, 1950400.0, 1620800.3], backgroundColor: '#22c55e' }] },
+      options: { indexAxis: 'y', responsive: true }
+    });
+    </script>
+</body>
+</html>
