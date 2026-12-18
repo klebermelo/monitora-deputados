@@ -31,7 +31,7 @@ O **Monitora Deputados** é um **Data Lakehouse completo de nível profissional*
 
 | # | Relatório | Pergunta de Negócio Respondida | Link Local (`reports/`) |
 | :-: | :--- | :--- | :--- |
-| **Hub** | **Portal Executivo** | Visão consolidada com KPIs em formato BR e navegação central | [reports/index.html](reports/index.html) |
+| **Hub** | **Portal Executivo + Explorador Interativo** | KPIs em formato BR + **filtros em tempo real** (Ano, Mês, Partido, UF, Categoria e busca por Deputado/Fornecedor) | [reports/index.html](reports/index.html) |
 | **1** | **Panorama Executivo CEAP** | Qual o gasto líquido total da Cota Parlamentar e como se divide por tipo de despesa? | [01_panorama_executivo_ceap.html](reports/01_panorama_executivo_ceap.html) |
 | **2** | **Gastos por Partido e UF** | Quais bancadas e UFs concentram os maiores gastos totais e a maior média por deputado? | [02_gastos_por_partido_e_uf.html](reports/02_gastos_por_partido_e_uf.html) |
 | **3** | **Concentração de Fornecedores** | Quais CNPJs/fornecedores e parlamentares lideram o volume financeiro da CEAP? | [03_concentracao_fornecedores_e_ranking.html](reports/03_concentracao_fornecedores_e_ranking.html) |
@@ -120,6 +120,10 @@ databricks bundle run pipeline_monitora_deputados -t dev -p meu-perfil \
 databricks bundle run pipeline_monitora_deputados -t dev -p meu-perfil \
   --params ano=2025,mes_inicio=01,mes_fim=03,extrair=nao
 ```
+
+### 5. Carga Histórica Rápida (2025/2026 via `.zip` — Fins de Estudo) e Agendamento Oficial
+- **Carga histórica acelerada (fins de estudo):** o notebook `notebooks/04_carga_historica_zip_estudo.py` baixa os arquivos anuais consolidados oficiais (`Ano-2025.json.zip` e `Ano-2026.json.zip`) em uma área temporária (`/tmp/camara_zip_estudo`), grava os snapshots mensais `ano=YYYY/mes=MM/` na Landing e **exclui automaticamente os arquivos temporários** ao final. Em seguida, basta rodar o Job com `extrair=nao` para que o Auto Loader ingira tudo na Bronze → Silver → Gold.
+- **Execução oficial em produção (API v2):** o `databricks.yml` mantém a **leitura oficial pela API REST v2** agendada automaticamente **de hora em hora durante o horário comercial** (`0 0 8-18 ? * MON-FRI`, fuso `America/Sao_Paulo`).
 
 ---
 
