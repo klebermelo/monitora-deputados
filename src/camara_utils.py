@@ -94,7 +94,9 @@ def validar_catalogo(catalogo: str) -> str:
     return valor
 
 
-def validar_periodo(ano: int | str, mes_inicio: int | str, mes_fim: int | str) -> tuple[int, int, int]:
+def validar_periodo(
+    ano: int | str, mes_inicio: int | str, mes_fim: int | str
+) -> tuple[int, int, int]:
     """Valida ano e faixa mensal (1..12) para extracao segura."""
     try:
         ano_int = int(str(ano).strip())

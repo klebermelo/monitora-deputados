@@ -101,11 +101,36 @@ def _dados_padrao() -> dict[str, Any]:
             {"partido": "REPUBLICANOS", "uf_destaque": "SP", "deputados": 41, "valor": 4420150.30},
         ],
         "fornecedores": [
-            {"cnpj": "02.012.862/0001-60", "nome": "TAM LINHAS AÉREAS S/A", "notas": 4120, "valor": 4820340.10},
-            {"cnpj": "07.575.651/0001-59", "nome": "GOL LINHAS AÉREAS S/A", "notas": 3650, "valor": 3910250.45},
-            {"cnpj": "09.296.295/0001-60", "nome": "AZUL LINHAS AÉREAS BRASILEIRAS", "notas": 2410, "valor": 2740180.90},
-            {"cnpj": "16.670.085/0001-55", "nome": "LOCALIZA RENT A CAR S/A", "notas": 890, "valor": 1950400.00},
-            {"cnpj": "00.000.000/0001-91", "nome": "SERVIÇOS DE COMUNICAÇÃO DIGITAL LTDA", "notas": 410, "valor": 1620800.30},
+            {
+                "cnpj": "02.012.862/0001-60",
+                "nome": "TAM LINHAS AÉREAS S/A",
+                "notas": 4120,
+                "valor": 4820340.10,
+            },
+            {
+                "cnpj": "07.575.651/0001-59",
+                "nome": "GOL LINHAS AÉREAS S/A",
+                "notas": 3650,
+                "valor": 3910250.45,
+            },
+            {
+                "cnpj": "09.296.295/0001-60",
+                "nome": "AZUL LINHAS AÉREAS BRASILEIRAS",
+                "notas": 2410,
+                "valor": 2740180.90,
+            },
+            {
+                "cnpj": "16.670.085/0001-55",
+                "nome": "LOCALIZA RENT A CAR S/A",
+                "notas": 890,
+                "valor": 1950400.00,
+            },
+            {
+                "cnpj": "00.000.000/0001-91",
+                "nome": "SERVIÇOS DE COMUNICAÇÃO DIGITAL LTDA",
+                "notas": 410,
+                "valor": 1620800.30,
+            },
         ],
         "legislativo_mensal": [
             {"mes": "Jan/2025", "proposicoes": 420, "votacoes": 48, "aprovacao_pct": 75.0},
@@ -113,24 +138,85 @@ def _dados_padrao() -> dict[str, Any]:
             {"mes": "Mar/2025", "proposicoes": 742, "votacoes": 140, "aprovacao_pct": 78.6},
         ],
         "reconciliacao": [
-            {"camada": "API Câmara (X-Total-Count)", "deputados": 513, "despesas": 42850, "proposicoes": 1842, "votacoes": 312},
-            {"camada": "Landing (Volume JSON)", "deputados": 513, "despesas": 42850, "proposicoes": 1842, "votacoes": 312},
-            {"camada": "Bronze (Auto Loader Delta)", "deputados": 513, "despesas": 42850, "proposicoes": 1842, "votacoes": 312},
-            {"camada": "Silver (MERGE Idempotente)", "deputados": 513, "despesas": 42850, "proposicoes": 1842, "votacoes": 312},
-            {"camada": "Gold (SQL + assert_true)", "deputados": 513, "despesas": 42850, "proposicoes": 1842, "votacoes": 312},
+            {
+                "camada": "API Câmara (X-Total-Count)",
+                "deputados": 513,
+                "despesas": 42850,
+                "proposicoes": 1842,
+                "votacoes": 312,
+            },
+            {
+                "camada": "Landing (Volume JSON)",
+                "deputados": 513,
+                "despesas": 42850,
+                "proposicoes": 1842,
+                "votacoes": 312,
+            },
+            {
+                "camada": "Bronze (Auto Loader Delta)",
+                "deputados": 513,
+                "despesas": 42850,
+                "proposicoes": 1842,
+                "votacoes": 312,
+            },
+            {
+                "camada": "Silver (MERGE Idempotente)",
+                "deputados": 513,
+                "despesas": 42850,
+                "proposicoes": 1842,
+                "votacoes": 312,
+            },
+            {
+                "camada": "Gold (SQL + assert_true)",
+                "deputados": 513,
+                "despesas": 42850,
+                "proposicoes": 1842,
+                "votacoes": 312,
+            },
         ],
         "regras_dq": [
-            {"regra": "DQ-1: Chave primária íntegra e única", "violacoes": 0, "acao": "Bloqueante (falha Job)", "status": "OK"},
-            {"regra": "DQ-2: Integridade referencial id_deputado", "violacoes": 0, "acao": "Bloqueante (falha Job)", "status": "OK"},
-            {"regra": "DQ-3: Estornos/valor_liquido < 0 (CEAP)", "violacoes": 318, "acao": "Mantido com dq_flag_alerta=true", "status": "ALERTA"},
-            {"regra": "DQ-4: UF válida (27 UFs) e Partido", "violacoes": 0, "acao": "Normalizado + dq_flag_alerta", "status": "OK"},
-            {"regra": "DQ-5: CNPJ/CPF ausente ou data anômala", "violacoes": 142, "acao": "Mantido com dq_flag_alerta=true", "status": "ALERTA"},
+            {
+                "regra": "DQ-1: Chave primária íntegra e única",
+                "violacoes": 0,
+                "acao": "Bloqueante (falha Job)",
+                "status": "OK",
+            },
+            {
+                "regra": "DQ-2: Integridade referencial id_deputado",
+                "violacoes": 0,
+                "acao": "Bloqueante (falha Job)",
+                "status": "OK",
+            },
+            {
+                "regra": "DQ-3: Estornos/valor_liquido < 0 (CEAP)",
+                "violacoes": 318,
+                "acao": "Mantido com dq_flag_alerta=true",
+                "status": "ALERTA",
+            },
+            {
+                "regra": "DQ-4: UF válida (27 UFs) e Partido",
+                "violacoes": 0,
+                "acao": "Normalizado + dq_flag_alerta",
+                "status": "OK",
+            },
+            {
+                "regra": "DQ-5: CNPJ/CPF ausente ou data anômala",
+                "violacoes": 142,
+                "acao": "Mantido com dq_flag_alerta=true",
+                "status": "ALERTA",
+            },
         ],
     }
 
 
-def _template_pagina(titulo: str, subtitulo: str, corpo: str, script_extra: str = "", mostrar_voltar: bool = True) -> str:
-    voltar_html = '<a class="nav-back" href="./index.html">&larr; Voltar ao Portal Executivo</a>' if mostrar_voltar else ""
+def _template_pagina(
+    titulo: str, subtitulo: str, corpo: str, script_extra: str = "", mostrar_voltar: bool = True
+) -> str:
+    voltar_html = (
+        '<a class="nav-back" href="./index.html">&larr; Voltar ao Portal Executivo</a>'
+        if mostrar_voltar
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -161,17 +247,21 @@ def _template_pagina(titulo: str, subtitulo: str, corpo: str, script_extra: str 
 def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     """Gera index.html e os 5 relatorios HTML em reports/."""
     DIR_REPORTS.mkdir(parents=True, exist_ok=True)
-    dados = json.loads(caminho_json_gold.read_text(encoding="utf-8")) if caminho_json_gold and caminho_json_gold.exists() else _dados_padrao()
+    dados = (
+        json.loads(caminho_json_gold.read_text(encoding="utf-8"))
+        if caminho_json_gold and caminho_json_gold.exists()
+        else _dados_padrao()
+    )
     k = dados["kpis"]
     gerados: list[Path] = []
 
     # 0. Portal Executivo (index.html)
     corpo_hub = f"""
     <div class="grid-kpi">
-      <div class="kpi"><div class="label">Deputados Monitorados</div><div class="value">{formatar_inteiro_br(k['deputados_ativos'])}</div></div>
-      <div class="kpi"><div class="label">Gasto Líquido CEAP ({escapar_html_seguro(dados['periodo_label'])})</div><div class="value">{formatar_moeda_br(k['valor_liquido_ceap'])}</div></div>
-      <div class="kpi"><div class="label">Notas Fiscais CEAP</div><div class="value">{formatar_inteiro_br(k['total_notas_ceap'])}</div></div>
-      <div class="kpi"><div class="label">Proposições / Votações</div><div class="value">{formatar_inteiro_br(k['total_proposicoes'])} / {formatar_inteiro_br(k['total_votacoes'])}</div></div>
+      <div class="kpi"><div class="label">Deputados Monitorados</div><div class="value">{formatar_inteiro_br(k["deputados_ativos"])}</div></div>
+      <div class="kpi"><div class="label">Gasto Líquido CEAP ({escapar_html_seguro(dados["periodo_label"])})</div><div class="value">{formatar_moeda_br(k["valor_liquido_ceap"])}</div></div>
+      <div class="kpi"><div class="label">Notas Fiscais CEAP</div><div class="value">{formatar_inteiro_br(k["total_notas_ceap"])}</div></div>
+      <div class="kpi"><div class="label">Proposições / Votações</div><div class="value">{formatar_inteiro_br(k["total_proposicoes"])} / {formatar_inteiro_br(k["total_votacoes"])}</div></div>
     </div>
     <div class="cards-hub">
       <a class="hub-link" href="./01_panorama_executivo_ceap.html"><h3>1. Panorama Executivo da CEAP</h3><p>Gasto total líquido, deputados ativos e distribuição por categoria de despesa.</p></a>
@@ -212,7 +302,12 @@ def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     }});
     </script>"""
     p1 = DIR_REPORTS / "01_panorama_executivo_ceap.html"
-    p1.write_text(_template_pagina("1. Panorama Executivo da CEAP", f"Período: {dados['periodo_label']}", corpo_1, script_1), encoding="utf-8")
+    p1.write_text(
+        _template_pagina(
+            "1. Panorama Executivo da CEAP", f"Período: {dados['periodo_label']}", corpo_1, script_1
+        ),
+        encoding="utf-8",
+    )
     gerados.append(p1)
 
     # 2. Gastos por Partido e UF
@@ -236,7 +331,12 @@ def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     }});
     </script>"""
     p2 = DIR_REPORTS / "02_gastos_por_partido_e_uf.html"
-    p2.write_text(_template_pagina("2. Gastos por Partido e UF", f"Período: {dados['periodo_label']}", corpo_2, script_2), encoding="utf-8")
+    p2.write_text(
+        _template_pagina(
+            "2. Gastos por Partido e UF", f"Período: {dados['periodo_label']}", corpo_2, script_2
+        ),
+        encoding="utf-8",
+    )
     gerados.append(p2)
 
     # 3. Concentração de Fornecedores
@@ -259,7 +359,15 @@ def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     }});
     </script>"""
     p3 = DIR_REPORTS / "03_concentracao_fornecedores_e_ranking.html"
-    p3.write_text(_template_pagina("3. Concentração de Fornecedores CEAP", f"Período: {dados['periodo_label']}", corpo_3, script_3), encoding="utf-8")
+    p3.write_text(
+        _template_pagina(
+            "3. Concentração de Fornecedores CEAP",
+            f"Período: {dados['periodo_label']}",
+            corpo_3,
+            script_3,
+        ),
+        encoding="utf-8",
+    )
     gerados.append(p3)
 
     # 4. Atividade Legislativa e Votações
@@ -289,7 +397,15 @@ def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     }});
     </script>"""
     p4 = DIR_REPORTS / "04_atividade_legislativa_e_votacoes.html"
-    p4.write_text(_template_pagina("4. Atividade Legislativa e Votações", f"Período: {dados['periodo_label']}", corpo_4, script_4), encoding="utf-8")
+    p4.write_text(
+        _template_pagina(
+            "4. Atividade Legislativa e Votações",
+            f"Período: {dados['periodo_label']}",
+            corpo_4,
+            script_4,
+        ),
+        encoding="utf-8",
+    )
     gerados.append(p4)
 
     # 5. Qualidade e Reconciliação Lakehouse
@@ -319,7 +435,14 @@ def gerar_todos_relatorios(caminho_json_gold: Path | None = None) -> list[Path]:
     </div>
     """
     p5 = DIR_REPORTS / "05_qualidade_reconciliacao_lakehouse.html"
-    p5.write_text(_template_pagina("5. Qualidade e Reconciliação Lakehouse", "Auditoria de Idempotência, Data Quality e Logs", corpo_5), encoding="utf-8")
+    p5.write_text(
+        _template_pagina(
+            "5. Qualidade e Reconciliação Lakehouse",
+            "Auditoria de Idempotência, Data Quality e Logs",
+            corpo_5,
+        ),
+        encoding="utf-8",
+    )
     gerados.append(p5)
 
     return gerados

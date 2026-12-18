@@ -47,7 +47,9 @@ class TestCamaraUtils(unittest.TestCase):
 
     def test_montar_caminhos_entidade(self) -> None:
         caminhos = montar_caminhos_entidade("monitora_deputados", "despesas")
-        self.assertEqual(caminhos["landing"], "/Volumes/monitora_deputados/bronze/landing/camara/despesas")
+        self.assertEqual(
+            caminhos["landing"], "/Volumes/monitora_deputados/bronze/landing/camara/despesas"
+        )
         self.assertEqual(caminhos["tabela_bronze"], "monitora_deputados.bronze.despesas_raw")
         self.assertEqual(caminhos["tabela_silver"], "monitora_deputados.silver.fato_despesas")
 
@@ -63,7 +65,9 @@ class TestCamaraUtils(unittest.TestCase):
         self.assertEqual(len(h1), 12)
 
     def test_extrair_proxima_url_apenas_https(self) -> None:
-        links = [{"rel": "next", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=2"}]
+        links = [
+            {"rel": "next", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=2"}
+        ]
         self.assertTrue(extrair_proxima_url(links).startswith("https://"))
         self.assertIsNone(extrair_proxima_url([{"rel": "next", "href": "http://inseguro.local"}]))
 
