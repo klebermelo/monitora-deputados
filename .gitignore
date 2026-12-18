@@ -1,0 +1,49 @@
+# ==============================================================================
+# Monitora Deputados — .gitignore de Segurança e Higiene de Repositório
+# ==============================================================================
+
+# Pasta local (especificações, rascunhos, logs locais e dados temporários)
+# REGRA: NUNCA versionar nada dentro de local/
+local/
+
+# Databricks CLI / Asset Bundles / Credenciais locais
+.databricks/
+*.databrickscfg
+.databrickscfg
+
+# Segredos, variáveis de ambiente e chaves
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*secret*
+*credentials*
+
+# Python / Ambientes virtuais / Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# IDEs e Sistema Operacional
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
